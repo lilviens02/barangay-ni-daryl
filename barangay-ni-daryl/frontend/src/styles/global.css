@@ -1,0 +1,13 @@
+.page-with-navbar { padding-top: var(--navbar-height); }
+.hero { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #7c3aed 100%); color: white; }
+.hero .card { color: var(--text); }
+.auth-shell { min-height: 100vh; display:grid; grid-template-columns: 1fr 1fr; }
+.auth-left { background: linear-gradient(180deg, #1e3a8a, #2563eb); color: white; padding: 48px; display:flex; align-items:center; justify-content:center; }
+.auth-right { background: #fff; padding: 32px; display:flex; align-items:center; justify-content:center; }
+.auth-card { width: min(560px, 100%); }
+.auth-card h1 { font-size: 32px; margin-bottom: 8px; }
+.auth-note { color: var(--muted); margin-bottom: 20px; }
+@media (max-width: 920px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-left { padding: 32px 20px; }
+}

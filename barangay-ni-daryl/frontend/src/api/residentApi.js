@@ -1,0 +1,10 @@
+import { apiRequest } from "./client";
+export const getResidentProfile = () => apiRequest("/residents/me");
+export const updateResidentProfile = (body) => apiRequest("/residents/me", { method: "PUT", body: JSON.stringify(body) });
+export const getResidentRequests = (id) => apiRequest(`/resident-requests/${id}`);
+export const submitRequest = (formData) => apiRequest("/requests", { method: "POST", body: formData });
+export const getResidentSettings = () => apiRequest("/resident/settings");
+export const saveResidentSettings = (settings) => apiRequest("/resident/settings", { method: "PUT", body: JSON.stringify(settings) });
+export const exportResidentData = () => apiRequest("/resident/export-data");
+export const deleteResidentAccount = () => apiRequest("/resident/delete-account", { method: "DELETE" });
+export const submitFeedback = (payload) => apiRequest("/feedback", { method: "POST", body: JSON.stringify(payload) });

@@ -1,0 +1,14 @@
+import { apiRequest } from "./client";
+export const getRequests = (params = "") => apiRequest(`/requests${params}`);
+export const approveRequest = (id) => apiRequest(`/requests/${id}/approve`, { method: "POST" });
+export const rejectRequest = (id) => apiRequest(`/requests/${id}/reject`, { method: "POST" });
+export const getResidents = (params = "") => apiRequest(`/users${params}`);
+export const getAnalytics = (timeframe = "monthly") => apiRequest(`/analytics?timeframe=${encodeURIComponent(timeframe)}`);
+export const getHistory = () => apiRequest("/history");
+export const getAnnouncements = () => apiRequest("/announcements");
+export const createAnnouncement = (payload) => apiRequest("/announcements", { method: "POST", body: JSON.stringify(payload) });
+export const getSystemSettings = () => apiRequest("/system-settings");
+export const saveSystemSettings = (payload) => apiRequest("/system-settings", { method: "PUT", body: JSON.stringify(payload) });
+export const getPersonalProfile = () => apiRequest("/personal-profile");
+export const savePersonalProfile = (payload) => apiRequest("/personal-profile", { method: "PUT", body: JSON.stringify(payload) });
+export const createStaff = (payload) => apiRequest("/create-staff", { method: "POST", body: JSON.stringify(payload) });
